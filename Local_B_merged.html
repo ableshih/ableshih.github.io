@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在地店家與手藝人 - 施圳溪 | 嘉仁里里長參選人</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Noto Sans TC"', 'sans-serif'], },
+                    colors: {
+                        'transformative-teal': '#306263',
+                        'transformative-teal-dark': '#23494A',
+                        'cloud-dancer': '#F0EEE9',
+                        'amber-haze': '#D9A441' 
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #F0EEE9; color: #1F2937; scroll-behavior: smooth; }
+        .pattern-bg { background-image: radial-gradient(#F0EEE9 1px, transparent 1px); background-size: 20px 20px; background-color: #306263; }
+
+        /* 圖示按鈕啟用狀態樣式 */
+        .icon-btn.active {
+            background-color: #D9A441 !important;
+            border-color: #23494A !important;
+            transform: scale(1.05); 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        .icon-btn.active i { color: white; }
+        .icon-btn.active h3 { color: #23494A; }
+
+        /* 回到最上按鈕樣式 */
+        #backToTopBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 99;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease-in-out;
+            transform: translateY(20px);
+        }
+        #backToTopBtn.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col selection:bg-transformative-teal selection:text-cloud-dancer">
+
+    <!-- 頂部導覽列 -->
+    <header class="pattern-bg text-cloud-dancer py-4 px-6 shadow-md flex justify-between items-center z-10 sticky top-0">
+        <div>
+            <h1 class="text-2xl font-black tracking-widest">施圳溪 <span class="text-sm font-medium opacity-80 ml-2 tracking-normal">嘉仁里里長參選人</span></h1>
+        </div>
+        <a href="index.html" class="bg-amber-haze text-transformative-teal-dark px-4 py-2 rounded-full font-bold text-sm hover:bg-white transition-colors flex items-center gap-2 shadow-sm shrink-0">
+            <i class="fa-solid fa-house"></i> 回首頁
+        </a>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 md:px-6 py-10 w-full">
+        
+        <div class="text-center mb-10">
+            <div class="inline-block bg-transformative-teal text-cloud-dancer font-bold px-3 py-1 rounded-full text-sm mb-4 tracking-widest shadow-sm">
+                COMMUNITY DIRECTORY
+            </div>
+            <h2 class="text-3xl md:text-5xl font-black text-transformative-teal tracking-wider mb-4">在地店家與手藝人</h2>
+            <p class="text-lg text-gray-600 font-medium">支持在地專業，活絡嘉仁社區發展</p>
+            <div class="h-1 w-24 bg-amber-haze mx-auto mt-6 rounded"></div>
+        </div>
+
+        <!-- 👑 改為 flex-wrap (自動換行)，並置中對齊，讓所有分類一目了然 -->
+        <div class="flex flex-wrap gap-3 md:gap-4 mb-10 py-4 justify-center w-full">
+            
+            <button onclick="filterSelection('all')" id="btn-all" class="icon-btn active flex flex-col items-center justify-center w-[28%] sm:w-28 h-24 md:w-28 md:h-28 bg-white border-b-4 border-transformative-teal rounded-2xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                <i class="fa-solid fa-border-all text-2xl md:text-3xl text-transformative-teal mb-2 transition-colors"></i>
+                <h3 class="text-xs md:text-sm font-bold text-gray-800 transition-colors">全部顯示</h3>
+            </button>
+
+            <button onclick="filterSelection('宮廟')" id="btn-宮廟" class="icon-btn flex flex-col items-center justify-center w-[28%] sm:w-28 h-24 md:w-28 md:h-28 bg-white border-b-4 border-transformative-teal rounded-2xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                <i class="fa-solid fa-vihara text-2xl md:text-3xl text-transformative-teal mb-2 transition-colors"></i>
+                <h3 class="text-xs md:text-sm font-bold text-gray-800 transition-colors">宮廟</h3>
+            </button>
+
+            <button onclick="filterSelection('餐飲')" id="btn-餐飲" class="icon-btn flex flex-col items-center justify-center w-[28%] sm:w-28 h-24 md:w-28 md:h-28 bg-white border-b-4 border-transformative-teal rounded-2xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                <i class="fa-solid fa-utensils text-2xl md:text-3xl text-transformative-teal mb-2 transition-colors"></i>
+                <h3 class="text-xs md:text-sm font-bold text-gray-800 transition-colors">餐飲</h3>
+            </button>
+
+            <button onclick="filterSelection('機車')" id="btn-機車" class="icon-btn flex flex-col items-center justify-center w-[28%] sm:w-28 h-24 md:w-28 md:h-28 bg-white border-b-4 border-transformative-teal rounded-2xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                <i class="fa-solid fa-motorcycle text-2xl md:text-3xl text-transformative-teal mb-2 transition-colors"></i>
+                <h3 class="text-xs md:text-sm font-bold text-gray-800 transition-colors">機車</h3>
+            </button>
+
+            <button onclick="filterSelection('建材水電')" id="btn-建材水電" class="icon-btn flex flex-col items-center justify-center w-[28%] sm:w-28 h-24 md:w-28 md:h-28 bg-white border-b-4 border-transformative-teal rounded-2xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                <i class="fa-solid fa-plug text-2xl md:text-3xl text-transformative-teal mb-2 transition-colors"></i>
+                <h3 class="text-xs md:text-sm font-bold text-gray-800 transition-colors">水電建材</h3>
+            </button>
+
+            <button onclick="filterSelection('汽車')" id="btn-汽車" class="icon-btn flex flex-col items-center justify-center w-[28%] sm:w-28 h-24 md:w-28 md:h-28 bg-white border-b-4 border-transformative-teal rounded-2xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                <i class="fa-solid fa-car text-2xl md:text-3xl text-transformative-teal mb-2 transition-colors"></i>
+                <h3 class="text-xs md:text-sm font-bold text-gray-800 transition-colors">汽車維修</h3>
+            </button>
+
+            <button onclick="filterSelection('禮儀社')" id="btn-禮儀社" class="icon-btn flex flex-col items-center justify-center w-[28%] sm:w-28 h-24 md:w-28 md:h-28 bg-white border-b-4 border-transformative-teal rounded-2xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                <i class="fa-solid fa-dove text-2xl md:text-3xl text-transformative-teal mb-2 transition-colors"></i>
+                <h3 class="text-xs md:text-sm font-bold text-gray-800 transition-colors">禮儀社</h3>
+            </button>
+            
+            <button onclick="filterSelection('空調')" id="btn-空調" class="icon-btn flex flex-col items-center justify-center w-[28%] sm:w-28 h-24 md:w-28 md:h-28 bg-white border-b-4 border-transformative-teal rounded-2xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                <i class="fa-solid fa-snowflake text-2xl md:text-3xl text-transformative-teal mb-2 transition-colors"></i>
+                <h3 class="text-xs md:text-sm font-bold text-gray-800 transition-colors">空調</h3>
+            </button>
+
+            <button onclick="filterSelection('瓦斯')" id="btn-瓦斯" class="icon-btn flex flex-col items-center justify-center w-[28%] sm:w-28 h-24 md:w-28 md:h-28 bg-white border-b-4 border-transformative-teal rounded-2xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                <i class="fa-solid fa-fire-flame-simple text-2xl md:text-3xl text-transformative-teal mb-2 transition-colors"></i>
+                <h3 class="text-xs md:text-sm font-bold text-gray-800 transition-colors">瓦斯</h3>
+            </button>
+
+            <button onclick="filterSelection('廣告')" id="btn-廣告" class="icon-btn flex flex-col items-center justify-center w-[28%] sm:w-28 h-24 md:w-28 md:h-28 bg-white border-b-4 border-transformative-teal rounded-2xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                <i class="fa-solid fa-bullhorn text-2xl md:text-3xl text-transformative-teal mb-2 transition-colors"></i>
+                <h3 class="text-xs md:text-sm font-bold text-gray-800 transition-colors">廣告</h3>
+            </button>
+
+            <button onclick="filterSelection('門窗')" id="btn-門窗" class="icon-btn flex flex-col items-center justify-center w-[28%] sm:w-28 h-24 md:w-28 md:h-28 bg-white border-b-4 border-transformative-teal rounded-2xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                <i class="fa-solid fa-door-open text-2xl md:text-3xl text-transformative-teal mb-2 transition-colors"></i>
+                <h3 class="text-xs md:text-sm font-bold text-gray-800 transition-colors">門窗</h3>
+            </button>
+
+            <button onclick="filterSelection('鎖匠')" id="btn-鎖匠" class="icon-btn flex flex-col items-center justify-center w-[28%] sm:w-28 h-24 md:w-28 md:h-28 bg-white border-b-4 border-transformative-teal rounded-2xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                <i class="fa-solid fa-key text-2xl md:text-3xl text-transformative-teal mb-2 transition-colors"></i>
+                <h3 class="text-xs md:text-sm font-bold text-gray-800 transition-colors">鎖匠</h3>
+            </button>
+
+            <button onclick="filterSelection('花店')" id="btn-花店" class="icon-btn flex flex-col items-center justify-center w-[28%] sm:w-28 h-24 md:w-28 md:h-28 bg-white border-b-4 border-transformative-teal rounded-2xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                <i class="fa-solid fa-seedling text-2xl md:text-3xl text-transformative-teal mb-2 transition-colors"></i>
+                <h3 class="text-xs md:text-sm font-bold text-gray-800 transition-colors">花店</h3>
+            </button>
+
+            <button onclick="filterSelection('建材')" id="btn-建材" class="icon-btn flex flex-col items-center justify-center w-[28%] sm:w-28 h-24 md:w-28 md:h-28 bg-white border-b-4 border-transformative-teal rounded-2xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                <i class="fa-solid fa-trowel-bricks text-2xl md:text-3xl text-transformative-teal mb-2 transition-colors"></i>
+                <h3 class="text-xs md:text-sm font-bold text-gray-800 transition-colors">建材</h3>
+            </button>
+
+            <button onclick="filterSelection('妝髮')" id="btn-妝髮" class="icon-btn flex flex-col items-center justify-center w-[28%] sm:w-28 h-24 md:w-28 md:h-28 bg-white border-b-4 border-transformative-teal rounded-2xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                <i class="fa-solid fa-scissors text-2xl md:text-3xl text-transformative-teal mb-2 transition-colors"></i>
+                <h3 class="text-xs md:text-sm font-bold text-gray-800 transition-colors">妝髮</h3>
+            </button>
+
+            <button onclick="filterSelection('洗衣')" id="btn-洗衣" class="icon-btn flex flex-col items-center justify-center w-[28%] sm:w-28 h-24 md:w-28 md:h-28 bg-white border-b-4 border-transformative-teal rounded-2xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                <i class="fa-solid fa-shirt text-2xl md:text-3xl text-transformative-teal mb-2 transition-colors"></i>
+                <h3 class="text-xs md:text-sm font-bold text-gray-800 transition-colors">洗衣</h3>
+            </button>
+            
+            <button onclick="filterSelection('批發')" id="btn-批發" class="icon-btn flex flex-col items-center justify-center w-[28%] sm:w-28 h-24 md:w-28 md:h-28 bg-white border-b-4 border-transformative-teal rounded-2xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                <i class="fa-solid fa-boxes-stacked text-2xl md:text-3xl text-transformative-teal mb-2 transition-colors"></i>
+                <h3 class="text-xs md:text-sm font-bold text-gray-800 transition-colors">批發</h3>
+            </button>
+            
+            <button onclick="filterSelection('連鎖')" id="btn-連鎖" class="icon-btn flex flex-col items-center justify-center w-[28%] sm:w-28 h-24 md:w-28 md:h-28 bg-white border-b-4 border-transformative-teal rounded-2xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                <i class="fa-solid fa-store text-2xl md:text-3xl text-transformative-teal mb-2 transition-colors"></i>
+                <h3 class="text-xs md:text-sm font-bold text-gray-800 transition-colors">連鎖</h3>
+            </button>
+
+            <button onclick="filterSelection('景點')" id="btn-景點" class="icon-btn flex flex-col items-center justify-center w-[28%] sm:w-28 h-24 md:w-28 md:h-28 bg-white border-b-4 border-transformative-teal rounded-2xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                <i class="fa-solid fa-map-location-dot text-2xl md:text-3xl text-transformative-teal mb-2 transition-colors"></i>
+                <h3 class="text-xs md:text-sm font-bold text-gray-800 transition-colors">在地景點</h3>
+            </button>
+            
+            <button onclick="filterSelection('家教')" id="btn-家教" class="icon-btn flex flex-col items-center justify-center w-[28%] sm:w-28 h-24 md:w-28 md:h-28 bg-white border-b-4 border-transformative-teal rounded-2xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                <i class="fa-solid fa-book-open-reader text-2xl md:text-3xl text-transformative-teal mb-2 transition-colors"></i>
+                <h3 class="text-xs md:text-sm font-bold text-gray-800 transition-colors">家教</h3>
+            </button>
+
+        </div>
+
+        <!-- 卡片網格區 -->
+        <div id="shop-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 min-h-[400px]">
+            <!-- JS 動態生成 -->
+        </div>
+
+    </main>
+
+    <footer class="bg-transformative-teal-dark text-cloud-dancer py-8 text-center border-t-8 border-amber-haze mt-auto">
+        <p class="text-sm opacity-80">2026 施圳溪競選團隊・扎根嘉仁 永續躍進</p>
+    </footer>
+
+    <!-- 回到最上按鈕 -->
+    <a href="#" id="backToTopBtn" class="bg-amber-haze hover:bg-transformative-teal text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl cursor-pointer transition-all duration-300" title="回到頂部">
+        <i class="fa-solid fa-caret-up text-3xl mb-1"></i>
+    </a>
+
+    <!-- ========================================== -->
+    <!-- 店家資料與控制腳本 -->
+    <!-- ========================================== -->
+    <script>
+        const categoryStyle = {
+            '宮廟': { icon: 'fa-vihara', badge: 'bg-amber-haze text-transformative-teal-dark' },
+            '餐飲': { icon: 'fa-utensils', badge: 'bg-transformative-teal text-white' },
+            '機車': { icon: 'fa-motorcycle', badge: 'bg-[#4a8f90] text-white' },
+            '汽車': { icon: 'fa-car', badge: 'bg-gray-600 text-white' },
+            '禮儀社': { icon: 'fa-dove', badge: 'bg-[#23494A] text-white' },
+            '建材水電': { icon: 'fa-plug', badge: 'bg-[#8B5A2B] text-white' },
+            '景點': { icon: 'fa-map-location-dot', badge: 'bg-[#5c8b2b] text-white' },
+            '家教': { icon: 'fa-book-open-reader', badge: 'bg-purple-600 text-white' },
+            '空調': { icon: 'fa-snowflake', badge: 'bg-blue-400 text-white' },
+            '瓦斯': { icon: 'fa-fire-flame-simple', badge: 'bg-orange-500 text-white' },
+            '廣告': { icon: 'fa-bullhorn', badge: 'bg-yellow-500 text-white' },
+            '門窗': { icon: 'fa-door-open', badge: 'bg-stone-500 text-white' },
+            '鎖匠': { icon: 'fa-key', badge: 'bg-yellow-600 text-white' },
+            '花店': { icon: 'fa-seedling', badge: 'bg-pink-500 text-white' },
+            '建材': { icon: 'fa-trowel-bricks', badge: 'bg-amber-700 text-white' },
+            '妝髮': { icon: 'fa-scissors', badge: 'bg-rose-400 text-white' },
+            '洗衣': { icon: 'fa-shirt', badge: 'bg-cyan-500 text-white' },
+            '批發': { icon: 'fa-boxes-stacked', badge: 'bg-indigo-500 text-white' },
+            '連鎖': { icon: 'fa-store', badge: 'bg-emerald-600 text-white' }
+        };
+
+        const shopData = [
+            { category: "宮廟", name: "基隆代天府", address: "204基隆市安樂區嘉仁里崇德路212-91號", phone: "0224262854", contact: "", founded: "", main_product: "", note: "", image: "" },
+            { category: "宮廟", name: "基隆慈玄宮", address: "204基隆市安樂區嘉仁里崇德路178巷30之1號", phone: "0224229748", contact: "", founded: "", main_product: "", note: "", image: "" },
+            { category: "宮廟", name: "基隆德天宮", address: "204基隆市安樂區嘉仁里崇德路178巷21號", phone: "0224271812", contact: "", founded: "", main_product: "", note: "", image: "" },
+            { category: "宮廟", name: "醒天宮", address: "204基隆市安樂區嘉仁里崇德路168巷28號", phone: "0224247629", contact: "", founded: "", main_product: "", note: "", image: "" },
+            { category: "宮廟", name: "基隆開基老大公廟", address: "204基隆市安樂區嘉仁里樂一路76巷37號", phone: "0224273596", contact: "", founded: "", main_product: "", note: "", image: "" },
+            { category: "宮廟", name: "玄武聖仁宮", address: "204基隆市安樂區嘉仁里崇德路85之7號", phone: "0224275059", contact: "", founded: "", main_product: "", note: "", image: "" },
+            { category: "宮廟", name: "嘉仁里福德宮", address: "204基隆市安樂區嘉仁里樂一路76巷13號", phone: "", contact: "", founded: "", main_product: "", note: "", image: "" },
+            { category: "宮廟", name: "基隆勝信宮", address: "204基隆市安樂區嘉仁里崇德路82巷101號", phone: "0224262011", contact: "", founded: "", main_product: "", note: "", image: "" },
+            
+            { category: "餐飲", name: "麥味登基隆老大公店", address: "204基隆市安樂區嘉仁里安樂路一段208號", phone: "0224259593", contact: "", founded: "", main_product: "", note: "", image: "" },
+            { category: "餐飲", name: "Mini私房點心", address: "204基隆市安樂區嘉仁里安樂路一段236號", phone: "0224280027", contact: "", founded: "", main_product: "", note: "", image: "" },
+            { category: "餐飲", name: "爆Q美式炸雞-安樂店", address: "204基隆市安樂區嘉仁里安樂路一段188號", phone: "0970090818", contact: "", founded: "", main_product: "", note: "", image: "" },
+            { category: "餐飲", name: "漢堡工坊", address: "204基隆市安樂區嘉仁里安樂路一段81號", phone: "0224255105", contact: "", founded: "", main_product: "", note: "", image: "" },
+            
+            { category: "機車", name: "嘉順機車行", address: "204基隆市安樂區嘉仁里安樂路一段272號", phone: "0224261200", contact: "", founded: "", main_product: "", note: "", image: "" },
+            { category: "機車", name: "宏佳騰機車_騰達", address: "204基隆市安樂區嘉仁里安樂路一段179號", phone: "0224348866", contact: "", founded: "", main_product: "", note: "", image: "" },
+            { category: "機車", name: "寬達三陽機車", address: "204基隆市安樂區嘉仁里安樂路一段121號", phone: "0224300169", contact: "", founded: "", main_product: "", note: "", image: "" },
+            
+            { category: "汽車", name: "專業汽車凹痕修復個人工作室", address: "204基隆市安樂區嘉仁里安樂路一段201號", phone: "0905244881", contact: "", founded: "", main_product: "", note: "", image: "" },
+            { category: "汽車", name: "明德汽車專業維修", address: "204基隆市安樂區嘉仁里安樂路一段199號", phone: "0224321898", contact: "", founded: "", main_product: "", note: "", image: "" },
+            
+            { category: "禮儀社", name: "第一禮儀社", address: "204基隆市安樂區嘉仁里安樂路一段149號", phone: "0224314446", contact: "", founded: "", main_product: "", note: "", image: "" },
+            { category: "禮儀社", name: "永生生命禮儀", address: "204基隆市安樂區嘉仁里崇德路192號", phone: "", contact: "", founded: "", main_product: "", note: "", image: "" },
+            
+            { category: "建材水電", name: "聚山建材行", address: "204基隆市安樂區嘉仁里安樂路一段152號", phone: "0224255618", contact: "", founded: "", main_product: "", note: "", image: "" },
+            
+            { category: "景點", name: "劉銘傳隧道北口", address: "204基隆市安樂區嘉仁里崇德路81號", phone: "", contact: "", founded: "", main_product: "", note: "", image: "" }
+        ];
+
+        function renderCards(filterCategory = 'all') {
+            const grid = document.getElementById('shop-grid');
+            let html = '';
+            let count = 0;
+
+            shopData.forEach(shop => {
+                if (filterCategory !== 'all' && shop.category !== filterCategory) return;
+                
+                count++;
+                const style = categoryStyle[shop.category] || { icon: 'fa-store', badge: 'bg-gray-500 text-white' };
+                
+                let phoneHtml = shop.phone 
+                    ? `<a href="tel:${shop.phone}" class="hover:underline">${shop.phone}</a>` 
+                    : `<span class="text-gray-400">未提供</span>`;
+                let phoneIconColor = shop.phone ? 'text-transformative-teal' : 'text-gray-300';
+                
+                let imageAreaHtml = shop.image 
+                    ? `<img src="${shop.image}" alt="${shop.name}" class="w-full h-40 object-cover">`
+                    : `<div class="h-40 bg-[#f8f5f0] flex items-center justify-center text-transformative-teal opacity-60"><i class="fa-solid ${style.icon} text-6xl"></i></div>`;
+
+                let contactHtml = shop.contact ? shop.contact : `<span class="text-gray-400">未提供</span>`;
+                let foundedHtml = shop.founded ? shop.founded : `<span class="text-gray-400">未提供</span>`;
+                let mainProductHtml = shop.main_product ? shop.main_product : `<span class="text-gray-400">未提供</span>`;
+
+                html += `
+                <div class="flex flex-col bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+                    ${imageAreaHtml}
+                    <div class="p-5 md:p-6 flex-grow flex flex-col">
+                        <span class="inline-block ${style.badge} text-xs font-bold px-3 py-1 rounded w-max mb-3 shadow-sm">${shop.category}</span>
+                        <h3 class="text-xl font-bold text-gray-800 mb-4 border-b border-gray-100 pb-3">${shop.name}</h3>
+                        
+                        <div class="text-gray-600 text-sm space-y-3 flex-grow font-medium">
+                            <p class="flex items-center gap-2">
+                                <i class="fa-solid fa-user-tie ${shop.contact ? 'text-transformative-teal' : 'text-gray-300'} w-4 text-center"></i> 
+                                <span class="font-bold">連絡人：</span>${contactHtml}
+                            </p>
+                            <p class="flex items-center gap-2">
+                                <i class="fa-solid fa-phone ${phoneIconColor} w-4 text-center"></i> 
+                                <span class="font-bold">電話：</span>${phoneHtml}
+                            </p>
+                            <p class="flex items-start gap-2">
+                                <i class="fa-solid fa-location-dot mt-1 text-amber-haze w-4 text-center shrink-0"></i> 
+                                <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(shop.name + ' ' + shop.address)}" target="_blank" class="hover:text-transformative-teal transition-colors break-all" title="在 Google 地圖中開啟">
+                                    ${shop.address}
+                                </a>
+                            </p>
+                            <p class="flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-check ${shop.founded ? 'text-transformative-teal' : 'text-gray-300'} w-4 text-center"></i> 
+                                <span class="font-bold">創立：</span>${foundedHtml}
+                            </p>
+                            <p class="flex items-start gap-2">
+                                <i class="fa-solid fa-tag mt-1 ${shop.main_product ? 'text-transformative-teal' : 'text-gray-300'} w-4 text-center shrink-0"></i> 
+                                <span><span class="font-bold">主要：</span>${mainProductHtml}</span>
+                            </p>
+                        </div>
+                        
+                        <div class="mt-4 pt-4 border-t border-gray-100 text-sm ${shop.note ? 'text-gray-700 font-bold' : 'text-gray-400'}">
+                            <i class="fa-solid fa-note-sticky mr-1 opacity-50"></i> 備註：${shop.note || '無'}
+                        </div>
+                    </div>
+                </div>
+                `;
+            });
+
+            if (count === 0) {
+                grid.innerHTML = `<div class="col-span-full flex flex-col items-center justify-center h-64 text-gray-400"><i class="fa-regular fa-folder-open text-6xl mb-4 opacity-50"></i><p class="text-xl font-bold">目前此分類尚無店家登錄</p></div>`;
+            } else {
+                grid.innerHTML = html;
+            }
+        }
+
+        function filterSelection(category) {
+            const buttons = document.querySelectorAll('.icon-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            const activeBtnId = 'btn-' + category;
+            const targetBtn = document.getElementById(activeBtnId);
+            if (targetBtn) {
+                targetBtn.classList.add('active');
+            }
+
+            renderCards(category);
+        }
+
+        const backToTopBtn = document.getElementById("backToTopBtn");
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add("show");
+            } else {
+                backToTopBtn.classList.remove("show");
+            }
+        });
+
+        backToTopBtn.addEventListener("click", (e) => {
+            e.preventDefault(); 
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        window.onload = () => {
+            renderCards('all');
+        };
+    </script>
+</body>
+</html>
